@@ -1,0 +1,4 @@
+[profile.web-release]
+inherits = "release"
+opt-level = "s"
+strip = "debuginfo"
