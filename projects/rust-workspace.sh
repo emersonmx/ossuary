@@ -19,9 +19,28 @@ cat >Cargo.toml <<'EOF'
 resolver = "3"
 members = []
 
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+
 [profile.dev]
-opt-level = {{ profile_dev_opt_level | default(value=1) }}
+opt-level = 1
 
 [profile.dev.package."*"]
-opt-level = {{ profile_dev_package_opt_level | default(value=3) }}
+opt-level = 3
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+
+[profile.ci]
+inherits = "dev"
+opt-level = 0
+debug = "line-tables-only"
+codegen-units = 4
+
+[profile.ci.package."*"]
+opt-level = 0
 EOF
