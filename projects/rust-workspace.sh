@@ -14,33 +14,16 @@ skf env/rust >.env
 skf direnv/dotenv >.envrc
 direnv allow
 
-cat >Cargo.toml <<'EOF'
-[workspace]
-resolver = "3"
-members = []
+cat >Cargo.toml <<EOF
+$(skf rust/workspace/base)
 
-[workspace.package]
-version = "0.1.0"
-edition = "2024"
+$(skf rust/workspace/package)
 
-[workspace.dependencies]
+$(skf rust/workspace/dependencies)
 
-[profile.dev]
-opt-level = 1
+$(skf rust/profile/dev)
 
-[profile.dev.package."*"]
-opt-level = 3
+$(skf rust/profile/release)
 
-[profile.release]
-codegen-units = 1
-lto = "thin"
-
-[profile.ci]
-inherits = "dev"
-opt-level = 0
-debug = "line-tables-only"
-codegen-units = 4
-
-[profile.ci.package."*"]
-opt-level = 0
+$(skf rust/profile/ci)
 EOF
