@@ -21,13 +21,13 @@ $(skf justfile/rust/lint)
 
 $(skf justfile/rust/format_check)
 
+$(skf justfile/rust/audit)
+
 $(skf justfile/rust/vet)
 
 $(skf justfile/rust/secrets)
 
 $(skf justfile/rust/test)
-
-$(skf justfile/rust/audit)
 
 $(skf justfile/rust/clean)
 EOF
