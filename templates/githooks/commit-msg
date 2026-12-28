@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+echo "[commit-msg] check the commit message..."
+pnpm exec commitlint --edit "$1"
