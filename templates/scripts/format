@@ -1,16 +1,13 @@
-#!/usr/bin/env bash
+{% extends "base" %}
 
-set -euo pipefail
-
-cd "$(git rev-parse --show-toplevel)"
-
+{%- block base -%}
 function main() {
-    if (($# != 1)); then
+    if (($# > 1)); then
         usage
         exit 2
     fi
 
-    local mode="$1"
+    local mode="${1:---write}"
 
     case "$mode" in
     --check) check ;;
@@ -55,7 +52,8 @@ function run_prettier() {
 }
 
 function usage() {
-    echo "Usage: ./scripts/format.sh <--check|--write>" >&2
+    echo "Usage: ./scripts/format.sh [--check|--write] (default: --write)" >&2
 }
 
 main "$@"
+{%- endblock %}

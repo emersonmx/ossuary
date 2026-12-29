@@ -1,0 +1,5 @@
+{% extends "base" %}
+
+{%- block base -%}
+# Run the project
+{%- endblock %}

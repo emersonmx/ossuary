@@ -1,7 +1,5 @@
-#!/usr/bin/env bash
+{% extends "base" %}
 
-set -euo pipefail
-
-cd "$(git rev-parse --show-toplevel)"
-
-# Run cleanup command
+{%- block base -%}
+# Remove build outputs and caches
+{%- endblock %}

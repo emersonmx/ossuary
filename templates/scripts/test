@@ -1,11 +1,9 @@
-#!/usr/bin/env bash
+{% extends "base" %}
 
-set -euo pipefail
-
-cd "$(git rev-parse --show-toplevel)"
-
+{%- block base -%}
 status=0
 
 # Run tests command
 
 exit "$status"
+{%- endblock %}
