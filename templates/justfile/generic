@@ -1,0 +1,35 @@
+# List available recipes
+default:
+    just --list
+
+# Set up the development environment
+setup:
+    ./scripts/setup.sh
+
+# Build the project
+build:
+    ./scripts/build.sh
+
+# Run the project
+run:
+    ./scripts/run.sh
+
+# Format the code
+format:
+    ./scripts/format.sh
+
+# Run all checks
+check:
+    ./scripts/check.sh
+
+# Check formatting and lint the code (no changes made)
+lint:
+    ./scripts/lint.sh
+
+# Run the tests
+test:
+    ./scripts/test.sh
+
+# Remove build outputs and caches
+clean:
+    ./scripts/clean.sh
